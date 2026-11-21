@@ -1,13 +1,13 @@
 // =========================================================
 // Panel ISC UTP 2027 · arranque y portada
 // =========================================================
-import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202611210441";
-import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202611210441";
-import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202611210441";
-import { panelAdmin } from "./admin.js?v=202611210441";
-import { panelJurado } from "./jurado.js?v=202611210441";
-import { panelEquipo } from "./equipo.js?v=202611210441";
-import { panelProyeccion } from "./proyeccion.js?v=202611210441";
+import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202611211936";
+import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202611211936";
+import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202611211936";
+import { panelAdmin } from "./admin.js?v=202611211936";
+import { panelJurado } from "./jurado.js?v=202611211936";
+import { panelEquipo } from "./equipo.js?v=202611211936";
+import { panelProyeccion } from "./proyeccion.js?v=202611211936";
 
 const app = $("#app");
 const SESION = "isc-utp-sesion";
@@ -161,7 +161,7 @@ function pedirCodigo(rol) {
 
 // ---------- Paneles (base del proyecto: se completan en los siguientes pasos) ----------
 const PLAN = {
-  jurado: { titulo: "Panel del jurado", pendiente: ["Saludo con foto y anillo de avance", "Tarjetas por etapa: Semifinal · 25/11 y Final · 28/11", "Lista de equipos en orden de exposición", "Calificación por niveles con justificación obligatoria y comentario para el equipo", "Botones «Ver PDF» y «Bajar PPT»", "Colegas con su LinkedIn"] },
+  jurado: { titulo: "Panel del jurado", pendiente: ["Saludo con foto y anillo de avance", "Tarjetas por etapa: Semifinal · 25/11 y Final · 26/11", "Lista de equipos en orden de exposición", "Calificación por niveles con justificación obligatoria y comentario para el equipo", "Botones «Ver PDF» y «Bajar PPT»", "Colegas con su LinkedIn"] },
   equipo: { titulo: "Panel del equipo", pendiente: ["Tu equipo, tu turno y la cuenta regresiva a la fecha límite", "Subir PDF (se proyecta), PPT de respaldo y video opcional (máx. 50 MB)", "Nombre del proyecto y líder", "«Ensayar mi pitch» con vista previa y «Prueba tu clicker»"] },
   proyeccion: { titulo: "Panel de proyección", pendiente: ["Orden oficial y sorteo animado", "Portada de cada turno", `PDF del equipo en pantalla con cronómetro: ${textoTiempos()}`, "Control con el puntero (clicker)"] },
   admin: { titulo: "Panel del administrador", pendiente: ["En vivo", "Resultados por etapa, desempates, «Pasar a la Final» y reporte por equipo", "Jurados con códigos", "Equipos con integrantes y validaciones", "Presentaciones, fecha límite, sorteo y ZIP", "Accesos limitados, Excel y «Eliminar resultados»"] },

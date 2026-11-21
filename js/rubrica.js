@@ -24,7 +24,7 @@ export const EJES = [
 // Etapas (hora de Perú). Los minutos los puede cambiar el admin.
 export const ETAPAS = [
   { id: "semifinal", nombre: "Semifinal Local", corto: "Semifinal", fecha: "2026-11-25", dia: "Miércoles 25/11", hora: "7:00 – 9:15 p. m.", modalidad: "Virtual (Zoom)", clasifican: 3, jurados: 4 },
-  { id: "final", nombre: "Final Local UTP", corto: "Final", fecha: "2026-11-28", dia: "Sábado 28/11", hora: "9:30 a. m. – 12:30 p. m.", modalidad: "Presencial", clasifican: 1, jurados: 4 },
+  { id: "final", nombre: "Final Local UTP", corto: "Final", fecha: "2026-11-26", dia: "Jueves 26/11", hora: "9:30 a. m. – 12:30 p. m.", modalidad: "Presencial", clasifican: 1, jurados: 4 },
 ];
 
 // Tiempo por equipo. Decisión de Andy (18/11/2026): las preguntas del jurado NO tienen
