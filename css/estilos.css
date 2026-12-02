@@ -3525,52 +3525,65 @@ body .tabla td.adm-res__acc > * + *{ margin-left:var(--espacio-2); }
 .escena__titulo, .escena .escena__titulo{ font-size:clamp(1.75rem, 1.25rem + 2.1vw, 3rem); line-height:1.1; margin:0; }
 @media (min-width:1440px){ .escena .escena__titulo{ font-size:3rem; } }
 
-/* Mensaje rotativo: los 3 mensajes ocupan la misma celda, así la altura es la del más largo
-   y lo de abajo nunca se mueve. Ciclo de 15 s: cada mensaje 5 s, fundido de 350 ms. */
-.lema{ margin:var(--espacio-5) auto 0; max-width:min(100%, 44ch); display:grid; justify-items:center; gap:var(--espacio-3); }
+/* Mensaje rotativo: los 3 mensajes ocupan la misma celda, así la altura es siempre
+   la del más largo y lo de abajo no se mueve. El cambio cada 5 s lo hace js/lema.js. */
+.lema{ margin:var(--espacio-5) auto 0; max-width:min(100%, 44ch); display:grid; justify-items:center; gap:var(--espacio-2); }
 .lema__msgs{ display:grid; width:100%; }
 .lema__msg{ grid-area:1 / 1; margin:0; align-self:center;
   font-family:var(--fuente-destacada); font-weight:500; font-size:clamp(1.0625rem, .95rem + .7vw, 1.375rem); line-height:1.4;
   color:var(--color-lila); text-align:center; text-wrap:balance;
-  opacity:0; animation:lema-rota 15s ease-in-out infinite; }
-/* Retrasos negativos: cada mensaje entra 5 s después del anterior, sin estados raros al cargar */
-.lema__msg--2{ animation-delay:-10s; color:var(--color-texto-claro-2); }
-.lema__msg--3{ animation-delay:-5s; }
-@keyframes lema-rota{
-  0%{ opacity:0; transform:translateY(8px); }
-  2.4%, 31%{ opacity:1; transform:none; }
-  33.4%, 100%{ opacity:0; transform:translateY(-8px); }
-}
-/* Puntos: el activo se alarga en lila; se pueden pulsar (zona táctil de 44 px) */
+  opacity:0; visibility:hidden; transform:translateY(8px);
+  transition:opacity 350ms ease, transform 350ms ease, visibility 0s linear 350ms; }
+.lema__msg--2{ color:var(--color-texto-claro-2); }
+.lema__msg--activo{ opacity:1; visibility:visible; transform:none; transition:opacity 350ms ease, transform 350ms ease, visibility 0s; }
+/* Puntos y botón de pausa */
+.lema__controles{ display:flex; align-items:center; justify-content:center; gap:var(--espacio-1); }
 .lema__puntos{ display:flex; gap:var(--espacio-1); justify-content:center; }
 .lema__punto{ position:relative; width:var(--tactil); height:var(--tactil); cursor:pointer; display:grid; place-items:center; }
 .lema__punto::before{ content:""; width:8px; height:8px; border-radius:var(--radio-pildora); background:rgba(255,255,255,.28);
-  animation:lema-punto 15s step-end infinite; transition:background var(--t-media); }
-.lema__punto--2::before{ animation-delay:-10s; }
-.lema__punto--3::before{ animation-delay:-5s; }
+  transition:width var(--t-media), background var(--t-media); }
 .lema__punto:hover::before{ background:rgba(255,255,255,.55); }
-@keyframes lema-punto{
-  0%{ width:22px; background:var(--color-lila); }
-  33.33%, 100%{ width:8px; background:rgba(255,255,255,.28); }
-}
-/* Pausa con el mouse encima o con el foco del teclado */
-.lema:hover .lema__msg, .lema:focus-within .lema__msg,
-.lema:hover .lema__punto::before, .lema:focus-within .lema__punto::before{ animation-play-state:paused; }
-/* Foco del teclado visible en el punto que corresponde */
-#lema-1:focus-visible ~ .lema__puntos .lema__punto--1,
-#lema-2:focus-visible ~ .lema__puntos .lema__punto--2,
-#lema-3:focus-visible ~ .lema__puntos .lema__punto--3{ outline:3px solid var(--color-lila); outline-offset:-6px; border-radius:var(--radio-pildora); }
-/* Si se pulsa un punto, ese mensaje queda fijo */
-.lema:has(.lema__radio:checked) .lema__msg{ animation:none; opacity:0; transform:none; }
-.lema:has(.lema__radio:checked) .lema__punto::before{ animation:none; width:8px; background:rgba(255,255,255,.28); }
-.lema:has(#lema-1:checked) .lema__msg--1, .lema:has(#lema-2:checked) .lema__msg--2, .lema:has(#lema-3:checked) .lema__msg--3{ opacity:1; }
 .lema:has(#lema-1:checked) .lema__punto--1::before, .lema:has(#lema-2:checked) .lema__punto--2::before, .lema:has(#lema-3:checked) .lema__punto--3::before{ width:22px; background:var(--color-lila); }
+#lema-1:focus-visible ~ .lema__controles .lema__punto--1,
+#lema-2:focus-visible ~ .lema__controles .lema__punto--2,
+#lema-3:focus-visible ~ .lema__controles .lema__punto--3{ outline:3px solid var(--color-lila); outline-offset:-6px; border-radius:var(--radio-pildora); }
+.lema__pausa{ width:var(--tactil); height:var(--tactil); display:grid; place-items:center; padding:0; border:0; border-radius:var(--radio-pildora);
+  background:transparent; color:var(--color-texto-claro-2); cursor:pointer; transition:background var(--t-media), color var(--t-media); }
+.lema__pausa:hover{ background:rgba(255,255,255,.08); color:var(--color-texto-claro); }
+.lema__pausa svg{ width:16px; height:16px; }
+.lema__ico-play{ display:none; }
+.lema--pausado .lema__ico-pausa{ display:none; }
+.lema--pausado .lema__ico-play{ display:block; }
 /* Las píldoras de abajo, con el mismo aire */
 .lema + .pildoras{ margin-top:var(--espacio-4); }
-/* Menos movimiento: no rota; el lema y la frase van uno debajo del otro
-   (los 3 ejes ya están en la píldora de abajo) */
+/* Menos movimiento: sigue cambiando cada 5 s, pero sin fundido ni desplazamiento */
 @media (prefers-reduced-motion: reduce){
-  .lema__msgs{ gap:var(--espacio-3); }
-  .lema__msg{ grid-area:auto; animation:none !important; opacity:1; transform:none; }
-  .lema__msg--3, .lema__puntos, .lema__radio{ display:none; }
+  .lema__msg, .lema__msg--activo, .lema__punto::before{ transition:none !important; transform:none; }
 }
+
+/* =========================================================
+   PORTADA · tarjeta «Sorteo» (enlace a la ruleta, se abre en otra pestaña)
+   Usa .puerta-enlace y no .puerta, porque a .puerta el script le pone «pedir código».
+   Distribución: móvil 1 columna; tablet 2 columnas; escritorio las 4 tarjetas en fila.
+   El Sorteo ocupa siempre toda la fila de abajo, como franja horizontal desde 640 px.
+   ========================================================= */
+.puerta-enlace{
+  position:relative; display:grid; justify-items:start; align-content:start; gap:var(--esp-2);
+  padding:var(--esp-4); border-radius:var(--radio-xl); text-align:left; text-decoration:none;
+  color:var(--color-texto-claro); background:var(--color-noche-2); border:1px solid var(--color-linea-oscura);
+  box-shadow:0 8px 24px rgba(0,0,0,.25); grid-column:1 / -1; min-height:var(--tactil);
+  transition:transform var(--t-lenta), border-color var(--t-media), background var(--t-media), box-shadow var(--t-media); }
+.puerta-enlace:hover{ transform:translateY(-4px); background:var(--color-noche-3); border-color:var(--color-lila); box-shadow:0 16px 40px rgba(0,0,0,.35); }
+.puerta-enlace:active{ transform:translateY(-1px); }
+.puerta-enlace:focus-visible{ outline:3px solid var(--color-lila); outline-offset:3px; }
+.puerta-enlace .puerta__icono{ width:52px; height:52px; border-radius:var(--radio-lg); margin:0 0 var(--esp-1); color:var(--color-blanco);
+  background:var(--degradado-principal); box-shadow:0 8px 20px rgba(170,12,243,.3); }
+.puerta-enlace .puerta__ir svg{ transition:transform var(--t-media); }
+.puerta-enlace:hover .puerta__ir svg{ transform:translateX(4px); }
+@media (min-width:640px){
+  .puerta-enlace{ grid-template-columns:auto minmax(0, 1fr) auto; column-gap:var(--esp-4); row-gap:2px; align-items:center; }
+  .puerta-enlace .puerta__icono{ grid-row:1 / 3; margin:0; }
+  .puerta-enlace .puerta__nombre, .puerta-enlace .puerta__txt{ grid-column:2; }
+  .puerta-enlace .puerta__ir{ grid-column:3; grid-row:1 / 3; margin:0; padding:0; white-space:nowrap; }
+}
+@media (prefers-reduced-motion: reduce){ .puerta-enlace:hover{ transform:none; } }

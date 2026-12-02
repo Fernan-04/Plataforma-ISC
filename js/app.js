@@ -1,13 +1,14 @@
 // =========================================================
 // Panel ISC UTP 2027 · arranque y portada
 // =========================================================
-import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020219";
-import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020219";
-import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020219";
-import { panelAdmin } from "./admin.js?v=202612020219";
-import { panelJurado } from "./jurado.js?v=202612020219";
-import { panelEquipo } from "./equipo.js?v=202612020219";
-import { panelProyeccion } from "./proyeccion.js?v=202612020219";
+import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020231";
+import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020231";
+import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020231";
+import { panelAdmin } from "./admin.js?v=202612020231";
+import { panelJurado } from "./jurado.js?v=202612020231";
+import { panelEquipo } from "./equipo.js?v=202612020231";
+import { panelProyeccion } from "./proyeccion.js?v=202612020231";
+import { iniciarLema } from "./lema.js?v=202612020231";
 
 const app = $("#app");
 const SESION = "isc-utp-sesion";
@@ -47,13 +48,19 @@ function portada() {
         <p class="escena__pre">PROGRAMA LOCAL UTP · 2027</p>
         <h1 class="escena__titulo">Panel ISC UTP</h1>
         <div class="lema" role="group" aria-label="Mensajes de ISC UTP">
-          ${[1, 2, 3].map((n) => `<input class="lema__radio sr" type="radio" name="lema" id="lema-${n}" aria-label="Mostrar el mensaje ${n} de 3">`).join("")}
+          ${[1, 2, 3].map((n) => `<input class="lema__radio sr" type="radio" name="lema" id="lema-${n}" aria-label="Mostrar el mensaje ${n} de 3"${n === 1 ? " checked" : ""}>`).join("")}
           <div class="lema__msgs" aria-live="off">
-            <p class="lema__msg lema__msg--1">«${esc(COMPETENCIA.desafio)}»</p>
+            <p class="lema__msg lema__msg--1 lema__msg--activo">«${esc(COMPETENCIA.desafio)}»</p>
             <p class="lema__msg lema__msg--2">Calificación del jurado, presentaciones de los equipos y proyección del pitch de la Semifinal y la Final Local en un solo lugar.</p>
             <p class="lema__msg lema__msg--3">${EJES.length} ejes: ${EJES.map((e) => esc(e.nombre.split(" ")[0])).join(" · ")}</p>
           </div>
-          <div class="lema__puntos" aria-hidden="true">${[1, 2, 3].map((n) => `<label class="lema__punto lema__punto--${n}" for="lema-${n}"></label>`).join("")}</div>
+          <div class="lema__controles">
+            <div class="lema__puntos" aria-hidden="true">${[1, 2, 3].map((n) => `<label class="lema__punto lema__punto--${n}" for="lema-${n}"></label>`).join("")}</div>
+            <button type="button" class="lema__pausa" aria-pressed="false" aria-label="Pausar el cambio automático de mensajes">
+              <svg class="lema__ico-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="lema__ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+          </div>
         </div>
         <div class="pildoras">
           <span class="pildora pildora--lila">${I.vivo}${esc(semi.corto)} · ${esc(semi.dia)} · Zoom</span>
@@ -85,6 +92,12 @@ function portada() {
             <span class="puerta__txt">Resultados en vivo, equipos, jurados, presentaciones y Excel. También accesos limitados.</span>
             <span class="puerta__ir">Abrir panel ${I.flecha}</span>
           </button>
+          <a class="puerta-enlace puerta-enlace--sorteo" href="https://fernan-04.github.io/Ruleta-EventoISC/" target="_blank" rel="noopener noreferrer" aria-label="Abrir el sorteo de becas (se abre en una pestaña nueva)">
+            <span class="puerta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></span>
+            <span class="puerta__nombre">Sorteo</span>
+            <span class="puerta__txt">Sortea las becas entre los participantes del evento.</span>
+            <span class="puerta__ir">Abrir la ruleta ${I.flecha}</span>
+          </a>
         </div>
       </div>
     </main>
@@ -110,6 +123,7 @@ function portada() {
   </div>
   ${bandaDemo()}`;
   app.querySelectorAll(".puerta").forEach((b) => (b.onclick = () => pedirCodigo(b.dataset.rol)));
+  iniciarLema(app); // solo visual: mensaje rotativo de la portada
 }
 
 const ROLES = {
