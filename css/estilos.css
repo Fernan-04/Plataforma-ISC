@@ -1,8 +1,87 @@
 /* =========================================================
    Panel ISC UTP 2027 · estilos
-   Base copiada del Panel Maestro del CONCEPMI; la identidad de
-   ISC UTP va al final, en el bloque «ISC UTP · identidad».
+   1) Fuentes y variables del diseño (este bloque): la fuente única
+      de colores, tipografías, espacios, radios y sombras.
+   2) Base heredada del CONCEPMI (se va reemplazando vista por vista).
+   3) Al final, «Diseño 2026», que aplica las variables a cada vista.
    ========================================================= */
+
+/* ---------- Fuentes (guardadas en el panel, sin depender de Google) ---------- */
+@font-face{ font-family:"Instrument Sans"; font-style:normal; font-weight:600; font-display:swap;
+  src:url("../fuentes/instrument-sans-600.woff2") format("woff2"); }
+@font-face{ font-family:"Rubik"; font-style:normal; font-weight:300 900; font-display:swap;
+  src:url("../fuentes/rubik-variable.woff2") format("woff2"); }
+@font-face{ font-family:"Poppins"; font-style:normal; font-weight:500; font-display:swap;
+  src:url("../fuentes/poppins-500.woff2") format("woff2"); }
+@font-face{ font-family:"Poppins"; font-style:normal; font-weight:600; font-display:swap;
+  src:url("../fuentes/poppins-600.woff2") format("woff2"); }
+
+/* ---------- Variables del diseño ---------- */
+:root{
+  /* Paleta */
+  --color-primario:#6219F0;
+  --color-acento:#2D0170;            /* acento oscuro */
+  --color-acento-brillante:#AA0CF3;
+  --color-texto:#292929;
+  --color-texto-2:#54595F;           /* texto secundario */
+  --color-noche:#181b31;             /* azul noche: títulos y fondos oscuros */
+  --color-gris:#69727d;              /* solo sobre blanco o #f9f7f6 (sobre #f4f4f7 no llega a 4,5:1) */
+  --color-borde:#d8dbe2;             /* tarjetas y separadores */
+  --color-borde-campo:#8a919b;       /* borde de campos: 3:1 sobre blanco */
+  --color-fondo:#f4f4f7;
+  --color-fondo-2:#f9f7f6;
+  --color-blanco:#ffffff;
+  --degradado-principal:linear-gradient(90deg, #AA0CF3 0%, #2D0170 100%);
+  --degradado-principal-hover:linear-gradient(90deg, #9A08DE 0%, #22005A 100%);
+
+  /* Fondos oscuros (portada y proyección) */
+  --color-noche-2:#20243f;           /* tarjetas sobre azul noche */
+  --color-noche-3:#2a2f52;           /* hover sobre azul noche */
+  --color-linea-oscura:rgba(255,255,255,.14);
+  --color-texto-claro:#ffffff;
+  --color-texto-claro-2:#C3C6D6;     /* 9,9:1 sobre azul noche */
+  --color-lila:#C9A8FF;              /* violeta legible sobre azul noche (8,5:1) */
+
+  /* Estados (el violeta nunca se usa para errores) */
+  --color-exito:#15803D;   --color-exito-fondo:#ECFDF3;
+  --color-error:#B42318;   --color-error-fondo:#FEF3F2;
+  --color-advertencia:#B45309; --color-advertencia-fondo:#FFFAEB;
+  --color-info:#1D4ED8;    --color-info-fondo:#EFF4FF;
+  --color-exito-oscuro:#4ADE80; --color-error-oscuro:#F87171; --color-advertencia-oscuro:#FBBF24;
+
+  /* Foco del teclado */
+  --color-foco:var(--color-primario);
+  --anillo-foco:0 0 0 3px rgba(98,25,240,.35);
+
+  /* Tipografías */
+  --fuente-titulos:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fuente-texto:"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fuente-destacada:"Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --texto-base:1.0625rem;            /* 17px; 18px desde laptop */
+  --texto-etiqueta:.8125rem;         /* 13px */
+  --texto-chico:.875rem;
+
+  /* Espacios (escala 4/8/16/24/32) */
+  --esp-1:4px; --esp-2:8px; --esp-3:16px; --esp-4:24px; --esp-5:32px; --esp-6:48px;
+
+  /* Radios */
+  --radio-sm:8px; --radio-md:12px; --radio-lg:16px; --radio-xl:24px; --radio-pildora:999px;
+
+  /* Sombras suaves */
+  --sombra-1:0 1px 2px rgba(24,27,49,.06), 0 1px 3px rgba(24,27,49,.08);
+  --sombra-2:0 4px 12px rgba(24,27,49,.08), 0 2px 4px rgba(24,27,49,.05);
+  --sombra-3:0 16px 40px rgba(24,27,49,.16);
+  --sombra-boton:0 6px 18px rgba(98,25,240,.28);
+
+  /* Movimiento */
+  --t-rapida:150ms ease; --t-media:200ms ease; --t-lenta:250ms ease;
+
+  /* Zona táctil mínima */
+  --tactil:44px;
+}
+@media (min-width:1024px){ :root{ --texto-base:1.125rem; } }
+
+/* ---------- Base heredada del CONCEPMI ---------- */
 :root{
   color-scheme: dark;
   --noche:#170D56; --noche-2:#0E0838; --indigo:#24107A; --morado:#4A17B5; --violeta:#6E2BE6;
@@ -2323,4 +2402,191 @@ body.sin-scroll{ overflow:hidden; }
 @media (max-width:480px){
   .pie-enlaces{ flex-direction:column; align-items:center; gap:8px; }
   .pie-btn{ font-size:.8rem; }
+}
+
+/* =========================================================
+   DISEÑO 2026
+   Usa solo las variables de arriba. Se aplica vista por vista.
+   Paso 1: base común, portada y ventana del código.
+   ========================================================= */
+
+/* ---------- Puente: las variables viejas apuntan a las nuevas fuentes ---------- */
+:root{ --font:var(--fuente-texto); --neon:var(--fuente-titulos); }
+
+/* ---------- Base común ---------- */
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body{ font-family:var(--fuente-texto); font-weight:400; font-size:var(--texto-base); line-height:1.7; }
+h1, h2, h3{ font-family:var(--fuente-titulos); font-weight:600; line-height:1.15; }
+h1{ letter-spacing:-.03em; }
+h2{ letter-spacing:-.02em; }
+:focus-visible{ outline:3px solid var(--color-foco); outline-offset:3px; }
+
+/* ---------- Botones (portada y ventanas) ---------- */
+:is(.portada, .velo) .btn{
+  min-height:var(--tactil); padding:var(--esp-2) var(--esp-4); gap:var(--esp-2);
+  border-radius:var(--radio-md); border:1px solid var(--color-borde-campo);
+  background:var(--color-blanco); color:var(--color-texto);
+  font-family:var(--fuente-texto); font-weight:500; font-size:1rem; line-height:1.2; box-shadow:var(--sombra-1);
+  transition:background var(--t-media), border-color var(--t-media), box-shadow var(--t-media), transform var(--t-rapida), color var(--t-media);
+}
+:is(.portada, .velo) .btn:hover:not(:disabled){ background:var(--color-fondo); border-color:var(--color-texto-2); }
+:is(.portada, .velo) .btn:active:not(:disabled){ transform:translateY(1px); box-shadow:none; }
+:is(.portada, .velo) .btn:disabled{ opacity:.55; cursor:not-allowed; }
+/* Acción principal: el degradado de la marca (una por pantalla) */
+:is(.portada, .velo) :is(.btn--primario, .btn--naranja){
+  background:var(--degradado-principal); color:var(--color-blanco); border-color:transparent;
+  font-family:var(--fuente-destacada); font-weight:600; box-shadow:var(--sombra-boton);
+}
+:is(.portada, .velo) :is(.btn--primario, .btn--naranja):hover:not(:disabled){ background:var(--degradado-principal-hover); border-color:transparent; box-shadow:0 8px 24px rgba(98,25,240,.36); }
+:is(.portada, .velo) .btn--peligro{ background:var(--color-error); color:var(--color-blanco); border-color:transparent; }
+:is(.portada, .velo) .btn--peligro:hover:not(:disabled){ background:#912018; }
+/* Cargando: ruedita dentro del botón mientras espera la respuesta */
+.btn[aria-busy="true"]{ cursor:progress; opacity:1 !important; }
+.btn[aria-busy="true"] svg{ display:none; }
+.btn[aria-busy="true"]::after{ content:""; width:1em; height:1em; flex:none; border-radius:50%;
+  border:2px solid currentColor; border-right-color:transparent; animation:girar .7s linear infinite; }
+
+/* ---------- Ventana (modal): tarjeta clara sobre velo azul noche ---------- */
+.velo{ background:rgba(24,27,49,.72); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); padding:var(--esp-3); animation:aparecer var(--t-media) both; }
+.modal{ background:var(--color-blanco); color:var(--color-texto); border:1px solid var(--color-borde);
+  border-radius:var(--radio-xl); padding:clamp(var(--esp-4), 5vw, var(--esp-5)); box-shadow:var(--sombra-3);
+  animation:modalEntra var(--t-lenta) both; }
+@keyframes modalEntra{ from{ opacity:0; transform:translateY(8px); } }
+.modal h2{ font-family:var(--fuente-titulos); font-weight:600; color:var(--color-noche); font-size:clamp(1.375rem, 4vw, 1.625rem);
+  letter-spacing:-.02em; line-height:1.2; margin:0 0 var(--esp-2); }
+.modal p{ color:var(--color-texto-2); }
+.modal .ayuda{ color:var(--color-texto-2); font-size:var(--texto-chico); line-height:1.5; }
+.modal .puerta__icono{ width:56px; height:56px; border-radius:var(--radio-lg); color:var(--color-blanco);
+  background:var(--degradado-principal) !important; box-shadow:var(--sombra-boton); }
+.modal__acciones{ gap:var(--esp-2); margin-top:var(--esp-4); }
+.velo{ --color-foco:var(--color-primario); }
+
+/* Campo del código: grande, claro y con foco visible */
+.codigo-caja{ margin-top:var(--esp-3); }
+.codigo-input{ display:block; min-height:64px; margin-top:0; padding:var(--esp-2) var(--esp-3);
+  font-family:var(--fuente-destacada); font-weight:600; font-size:clamp(1.5rem, 6vw, 1.875rem); letter-spacing:.2em;
+  color:var(--color-noche); background:var(--color-blanco); border:2px solid var(--color-borde-campo); border-radius:var(--radio-lg);
+  transition:border-color var(--t-media), box-shadow var(--t-media); }
+.codigo-input:hover{ border-color:var(--color-texto-2); }
+.codigo-input:focus{ outline:none; border-color:var(--color-primario); box-shadow:var(--anillo-foco); }
+.codigo-input.temblor{ border-color:var(--color-error); box-shadow:0 0 0 3px rgba(180,35,24,.18); }
+.codigo-input--oculto{ padding-left:60px; padding-right:60px; }
+.codigo-ver{ right:var(--esp-2); width:var(--tactil); height:var(--tactil); border-radius:var(--radio-md);
+  background:var(--color-fondo); border:1px solid var(--color-borde); transition:background var(--t-media); }
+.codigo-ver:hover{ background:var(--color-borde); }
+/* Error junto al campo, en rojo y con ícono */
+.modal .error{ color:var(--color-error); font-weight:500; font-size:var(--texto-chico); line-height:1.5; margin:var(--esp-2) 0 0; min-height:1.5em; }
+.modal .error:not(:empty)::before{ content:"\26A0\FE0E  "; }
+
+/* ---------- Avisos (toast) ---------- */
+.avisos{ gap:var(--esp-2); }
+.aviso{ background:var(--color-noche); color:var(--color-texto-claro); border:1px solid var(--color-linea-oscura); border-left-width:4px;
+  border-radius:var(--radio-md); box-shadow:var(--sombra-3); font-size:1rem; line-height:1.4; padding:var(--esp-3); }
+.aviso--ok{ border-left-color:var(--color-exito-oscuro); } .aviso--ok svg{ color:var(--color-exito-oscuro); }
+.aviso--error{ border-left-color:var(--color-error-oscuro); } .aviso--error svg{ color:var(--color-error-oscuro); }
+
+/* ---------- Banda del modo de prueba ---------- */
+.demo-banda{ font-family:var(--fuente-texto); font-weight:500; font-size:var(--texto-etiqueta); letter-spacing:.02em; line-height:1.3;
+  padding:var(--esp-2) var(--esp-3); background:var(--color-advertencia-fondo); color:#7A2E0E; border:1px solid #F5C77E; box-shadow:var(--sombra-2);
+  max-width:calc(100vw - 24px); }
+
+/* =========================================================
+   PORTADA (azul noche)
+   ========================================================= */
+.portada{ --color-foco:var(--color-lila); color:var(--color-texto-claro); }
+/* Fondo: azul noche con dos brillos suaves de la marca, sin animaciones pesadas */
+body:has(.portada){ background:var(--color-noche); }
+body:has(.portada) .fondo{ background:
+    radial-gradient(ellipse 60% 50% at 85% 0%, rgba(98,25,240,.35), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 0% 100%, rgba(170,12,243,.18), transparent 70%),
+    var(--color-noche); }
+body:has(.portada) .deco{ display:none; }
+
+/* Barra superior */
+.portada__barra{ padding:var(--esp-3) clamp(var(--esp-3), 4vw, var(--esp-5)); gap:var(--esp-3); }
+.isc-marca{ gap:var(--esp-2); }
+.isc-marca b{ font-family:var(--fuente-titulos); font-weight:600; font-size:1.25rem; letter-spacing:-.01em; line-height:1.1; color:var(--color-texto-claro); }
+.isc-marca small{ font-family:var(--fuente-texto); font-weight:500; font-size:var(--texto-etiqueta); letter-spacing:.04em; text-transform:none; color:var(--color-lila); margin-top:2px; }
+.portada .en-vivo{ font-family:var(--fuente-texto); font-weight:500; font-size:var(--texto-etiqueta); letter-spacing:.06em; padding:var(--esp-1) var(--esp-3);
+  background:rgba(248,113,113,.12); color:var(--color-error-oscuro); border-color:rgba(248,113,113,.45); }
+.portada .en-vivo .punto{ color:var(--color-error-oscuro); }
+.isc-scale small{ font-family:var(--fuente-texto); font-weight:500; color:var(--color-texto-claro-2); }
+
+/* Escena central */
+.escena{ padding:var(--esp-4) var(--esp-3) var(--esp-6); }
+.escena > div{ width:min(100%, 1200px); }
+.escena__logo.escena__logo--isc{ width:clamp(140px, 22vw, 220px); border-radius:var(--radio-xl); margin-bottom:var(--esp-4) !important;
+  box-shadow:0 16px 48px -12px rgba(98,25,240,.65), 0 0 0 1px rgba(255,255,255,.12); filter:none; animation:none; }
+.escena__pre{ font-family:var(--fuente-texto); font-weight:500; font-size:var(--texto-etiqueta); letter-spacing:.18em; color:var(--color-lila);
+  margin:0 0 var(--esp-2); animation:none; }
+.escena__titulo{ font-family:var(--fuente-titulos); font-weight:600; letter-spacing:-.03em; line-height:1.05;
+  font-size:clamp(2.5rem, 7vw, 4.75rem); margin:0; color:var(--color-texto-claro);
+  background:none; -webkit-background-clip:initial; background-clip:initial; text-shadow:none; animation:none; }
+.escena__desafio{ font-family:var(--fuente-destacada); font-style:normal; font-weight:500; line-height:1.35;
+  font-size:clamp(1.125rem, 2.4vw, 1.5rem); color:var(--color-lila); max-width:36ch; margin:var(--esp-3) auto 0; animation:none; }
+.escena__sub{ font-size:var(--texto-base); line-height:1.7; color:var(--color-texto-claro-2); max-width:52ch; margin:var(--esp-3) auto 0; animation:none; }
+
+/* Píldoras de fechas y ejes */
+.pildoras{ gap:var(--esp-2); margin-top:var(--esp-4); animation:none; }
+.pildora{ font-family:var(--fuente-texto); font-weight:500; font-size:var(--texto-chico); letter-spacing:0; line-height:1.3;
+  padding:var(--esp-2) var(--esp-3); min-height:36px; border-radius:var(--radio-pildora);
+  background:rgba(255,255,255,.06); border:1px solid var(--color-linea-oscura); color:var(--color-texto-claro); }
+.pildora svg{ color:var(--color-lila); }
+.pildora--lila, .pildora--oro, .pildora--verde, .pildora--celeste{ color:var(--color-texto-claro); border-color:var(--color-linea-oscura); }
+
+/* Las 4 puertas: móvil 1 columna, tablet 2, laptop 4 */
+.puertas, .puertas:has(> .puerta:nth-child(6)){ grid-template-columns:minmax(0, 1fr); max-width:440px; margin:var(--esp-5) auto 0; gap:var(--esp-3); }
+@media (min-width:640px){ .puertas{ grid-template-columns:repeat(2, minmax(0, 1fr)); max-width:720px; } }
+@media (min-width:1024px){ .puertas{ grid-template-columns:repeat(4, minmax(0, 1fr)); max-width:1120px; gap:var(--esp-4); } }
+.puerta, .puerta--jurado, .puerta--equipo, .puerta--proyeccion, .puerta--admin{
+  gap:var(--esp-2); padding:var(--esp-4); border-radius:var(--radio-xl); text-align:left; color:var(--color-texto-claro);
+  background:var(--color-noche-2); border:1px solid var(--color-linea-oscura); box-shadow:0 8px 24px rgba(0,0,0,.25);
+  backdrop-filter:none; -webkit-backdrop-filter:none; animation:none; align-content:start;
+  transition:transform var(--t-lenta), border-color var(--t-media), background var(--t-media), box-shadow var(--t-media); }
+.puerta::before, .puerta::after{ display:none; }
+.puerta:hover, .puerta--jurado:hover, .puerta--equipo:hover, .puerta--proyeccion:hover, .puerta--admin:hover{
+  transform:translateY(-4px); background:var(--color-noche-3); border-color:var(--color-lila); box-shadow:0 16px 40px rgba(0,0,0,.35); }
+.puerta:active{ transform:translateY(-1px); }
+.puerta .puerta__icono, .puerta--jurado .puerta__icono, .puerta--equipo .puerta__icono, .puerta--proyeccion .puerta__icono, .puerta--admin .puerta__icono{
+  width:52px; height:52px; border-radius:var(--radio-lg); margin-bottom:var(--esp-1); color:var(--color-blanco);
+  background:var(--degradado-principal); box-shadow:0 8px 20px rgba(170,12,243,.3); }
+.puerta__icono svg{ width:26px; height:26px; }
+.puerta__nombre{ font-family:var(--fuente-titulos); font-weight:600; font-size:1.5rem; letter-spacing:-.02em; line-height:1.15; }
+.puerta__txt{ font-size:1rem; line-height:1.6; color:var(--color-texto-claro-2); }
+.puerta__ir, .puerta--jurado .puerta__ir, .puerta--equipo .puerta__ir, .puerta--proyeccion .puerta__ir, .puerta--admin .puerta__ir{
+  margin-top:var(--esp-2); font-family:var(--fuente-destacada); font-weight:600; font-size:1rem; color:var(--color-lila); }
+.puerta__ir svg{ transition:transform var(--t-media); }
+
+/* Pie con Instagram y webs */
+.portada__pie{ padding:var(--esp-4) var(--esp-3) calc(var(--esp-6) + env(safe-area-inset-bottom, 0px)); font-family:var(--fuente-texto);
+  text-transform:none; letter-spacing:0; color:var(--color-texto-claro-2); }
+.pie-enlaces{ gap:var(--esp-2); }
+.pie-btn{ min-height:var(--tactil); padding:var(--esp-2) var(--esp-3); gap:var(--esp-2); border-radius:var(--radio-pildora);
+  font-family:var(--fuente-texto); font-weight:500; font-size:1rem; letter-spacing:0; text-transform:none;
+  background:rgba(255,255,255,.06); border:1px solid var(--color-linea-oscura); color:var(--color-texto-claro);
+  transition:background var(--t-media), border-color var(--t-media), transform var(--t-rapida); }
+.portada__pie a.pie-btn:hover{ transform:none; background:rgba(255,255,255,.12); border-color:var(--color-lila); color:var(--color-texto-claro); box-shadow:none; }
+.pie-btn svg{ color:var(--color-lila); }
+
+/* Móvil */
+@media (max-width:480px){
+  .portada__barra{ padding:var(--esp-3); }
+  .isc-marca b{ font-size:1.125rem; }
+  .isc-marca small{ font-size:.75rem; letter-spacing:0; }
+  .escena{ padding:var(--esp-2) var(--esp-3) var(--esp-5); }
+  .escena__pre{ letter-spacing:.12em; }
+  .pie-enlaces{ flex-direction:column; align-items:stretch; width:min(100%, 320px); }
+  .pie-btn{ justify-content:center; }
+}
+/* Pantalla grande o proyector */
+@media (min-width:1440px){
+  .puerta__txt{ font-size:1.0625rem; }
+  .escena__titulo{ font-size:5.5rem; }
+}
+
+/* ---------- Menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  .deco{ display:none !important; }
+  .puerta:hover{ transform:none; }
 }
