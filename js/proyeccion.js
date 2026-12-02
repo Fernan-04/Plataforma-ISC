@@ -7,9 +7,9 @@
 // Teclas (clicker): → / PageDown / Espacio = siguiente · ← / PageUp = anterior
 //                   B = pantalla negra · T = iniciar / pausar el tiempo
 // =========================================================
-import { api } from "./api.js?v=202612020231";
-import { $, $$, esc, I, aviso, fondoAnimado, IMG } from "./ui.js?v=202612020231";
-import { eje as ejeDe, etapa as etapaDe, textoTiempos } from "./rubrica.js?v=202612020231";
+import { api } from "./api.js?v=202612020255";
+import { $, $$, esc, I, aviso, fondoAnimado, IMG } from "./ui.js?v=202612020255";
+import { eje as ejeDe, etapa as etapaDe, textoTiempos } from "./rubrica.js?v=202612020255";
 
 // Visor de PDF: primero la copia propia (vendor/pdfjs, misma web del panel);
 // si fallara, la de cdnjs. Así la sala no depende de otro servidor.
