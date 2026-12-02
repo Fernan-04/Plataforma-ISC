@@ -1,13 +1,13 @@
 // =========================================================
 // Panel ISC UTP 2027 · arranque y portada
 // =========================================================
-import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020108";
-import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020108";
-import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020108";
-import { panelAdmin } from "./admin.js?v=202612020108";
-import { panelJurado } from "./jurado.js?v=202612020108";
-import { panelEquipo } from "./equipo.js?v=202612020108";
-import { panelProyeccion } from "./proyeccion.js?v=202612020108";
+import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020118";
+import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020118";
+import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020118";
+import { panelAdmin } from "./admin.js?v=202612020118";
+import { panelJurado } from "./jurado.js?v=202612020118";
+import { panelEquipo } from "./equipo.js?v=202612020118";
+import { panelProyeccion } from "./proyeccion.js?v=202612020118";
 
 const app = $("#app");
 const SESION = "isc-utp-sesion";
@@ -111,7 +111,7 @@ function pedirCodigo(rol) {
     <div style="text-align:center">
       <div class="puerta__icono" style="margin:0 auto 12px;background:${R.fondo}">${I[R.icono]}</div>
       <h2>${R.titulo}</h2>
-      <p style="margin:0;color:var(--color-texto-2)">${esAdmin ? "Escribe tu código de administrador o de acceso limitado." : "Escribe el código que te entregó la organización."}</p>
+      <p style="margin:0;color:var(--txt-2)">${esAdmin ? "Escribe tu código de administrador o de acceso limitado." : "Escribe el código que te entregó la organización."}</p>
       ${ES_DEMO ? `<p class="ayuda" style="margin-top:8px">Modo de prueba: usa <b>${DEMO_CODIGOS[rol]}</b></p>` : ""}
     </div>
     <form>

@@ -4,10 +4,10 @@
 // Todo lo que se guarda pasa por la base, que vuelve a revisar
 // el código del admin y las reglas (2 a 5 integrantes, etc.).
 // =========================================================
-import { api, ES_DEMO, demoDatos } from "./api.js?v=202612020108";
-import { $, esc, I, avatar, aviso, modal, confirmar, fondoAnimado } from "./ui.js?v=202612020108";
-import { ETAPAS, EJES, TIPOS_INTEGRANTE, EQUIPO_REGLAS, validarIntegrantes, textoTiempos, eje as ejeDe } from "./rubrica.js?v=202612020108";
-import { pestanaResultados, pestanaPresentaciones } from "./admin-etapas.js?v=202612020108";
+import { api, ES_DEMO, demoDatos } from "./api.js?v=202612020118";
+import { $, esc, I, avatar, aviso, modal, confirmar, fondoAnimado } from "./ui.js?v=202612020118";
+import { ETAPAS, EJES, TIPOS_INTEGRANTE, EQUIPO_REGLAS, validarIntegrantes, textoTiempos, eje as ejeDe } from "./rubrica.js?v=202612020118";
+import { pestanaResultados, pestanaPresentaciones } from "./admin-etapas.js?v=202612020118";
 
 const PESTANAS = [
   { id: "equipos", nombre: "Equipos", icono: "personas" },
@@ -523,7 +523,7 @@ export function panelAdmin(app, s, h) {
   // =========================================================
   function pedirBorrado(titulo, texto) {
     return new Promise((res) => {
-      const m = modal(`<h2>${esc(titulo)}</h2><p style="color:var(--color-texto-2);margin:0">${texto}</p>
+      const m = modal(`<h2>${esc(titulo)}</h2><p style="color:var(--txt-2);margin:0">${texto}</p>
         <form class="form">
           <label class="campo"><span>Motivo (opcional)</span><input name="motivo" maxlength="200" placeholder="Ej.: se retiró de la competencia"></label>
           <div class="modal__acciones"><button type="button" class="btn" data-no>Cancelar</button>
@@ -539,7 +539,7 @@ export function panelAdmin(app, s, h) {
   // Pide escribir una palabra exacta para confirmar algo que borra mucho
   function pedirPalabra(titulo, texto, palabra, boton) {
     return new Promise((res) => {
-      const m = modal(`<h2>${esc(titulo)}</h2><p style="color:var(--color-texto-2);margin:0">${texto}</p>
+      const m = modal(`<h2>${esc(titulo)}</h2><p style="color:var(--txt-2);margin:0">${texto}</p>
         <form class="form">
           <label class="campo"><span>Escribe <b>${esc(palabra)}</b> para confirmar</span>
             <input name="palabra" autocomplete="off" autocapitalize="characters" spellcheck="false" autofocus></label>

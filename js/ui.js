@@ -75,7 +75,7 @@ export function modal(html, { ancho = false, alCerrar } = {}) {
 
 export function confirmar(titulo, texto, { boton = "Confirmar", peligro = false } = {}) {
   return new Promise((res) => {
-    const m = modal(`<h2>${esc(titulo)}</h2><p style="color:var(--color-texto-2);margin:0">${texto}</p>
+    const m = modal(`<h2>${esc(titulo)}</h2><p style="color:var(--txt-2);margin:0">${texto}</p>
       <div class="modal__acciones"><button class="btn" data-no>Cancelar</button><button class="btn ${peligro ? "btn--peligro" : "btn--naranja"}" data-si>${esc(boton)}</button></div>`,
       { alCerrar: () => res(false) });
     m.el.querySelector("[data-no]").onclick = () => m.cerrar();
