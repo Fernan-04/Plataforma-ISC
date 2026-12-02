@@ -3493,3 +3493,26 @@ body .tabla td.adm-res__acc > * + *{ margin-left:var(--espacio-2); }
 }
 .escena > div{ isolation:isolate; }
 @media (max-width:480px){ .escena__evento{ margin-bottom:var(--espacio-4); } }
+
+/* =========================================================
+   PORTADA · créditos «Diseño y desarrollo» (solo en la portada)
+   Secundario: texto pequeño, mismo estilo que los enlaces de redes.
+   ========================================================= */
+.pie-creditos{ margin-top:clamp(var(--espacio-5), 3vw, 36px); display:grid; justify-items:center; gap:var(--espacio-3); width:100%; }
+.pie-creditos__titulo{ margin:0; font-family:var(--fuente-texto); font-weight:500; font-size:var(--texto-etiqueta);
+  letter-spacing:.18em; text-transform:uppercase; line-height:1.3; color:var(--color-lila); }
+.pie-creditos__lista{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:100%; }
+.pie-credito{ display:inline-flex; align-items:center; gap:var(--espacio-2); min-height:var(--tactil); max-width:100%;
+  padding:var(--espacio-2) var(--espacio-4); border-radius:var(--radio-pildora);
+  background:rgba(255,255,255,.06); border:1px solid var(--color-linea-oscura);
+  font-family:var(--fuente-texto); font-weight:500; font-size:.875rem; line-height:1.3; letter-spacing:0; text-transform:none;
+  color:var(--color-texto-claro-2); text-decoration:none; overflow-wrap:anywhere;
+  transition:background var(--t-media), border-color var(--t-media), color var(--t-media); }
+.pie-credito svg{ width:1.15em; height:1.15em; flex:none; color:var(--color-lila); }
+.portada__pie a.pie-credito:hover, .portada__pie a.pie-credito:focus-visible{ background:rgba(255,255,255,.12); border-color:var(--color-lila); color:var(--color-texto-claro); }
+@media (max-width:480px){
+  .pie-creditos__lista{ flex-direction:column; align-items:stretch; width:min(100%, 320px); }
+  .pie-credito{ justify-content:center; text-align:center; }
+}
+.pie-creditos__lista li{ display:flex; justify-content:center; max-width:100%; }
+@media (max-width:480px){ .pie-creditos__lista li, .pie-creditos__lista .pie-credito{ width:100%; } }

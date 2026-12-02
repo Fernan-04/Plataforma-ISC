@@ -1,13 +1,13 @@
 // =========================================================
 // Panel ISC UTP 2027 · arranque y portada
 // =========================================================
-import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020202";
-import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020202";
-import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020202";
-import { panelAdmin } from "./admin.js?v=202612020202";
-import { panelJurado } from "./jurado.js?v=202612020202";
-import { panelEquipo } from "./equipo.js?v=202612020202";
-import { panelProyeccion } from "./proyeccion.js?v=202612020202";
+import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020210";
+import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020210";
+import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020210";
+import { panelAdmin } from "./admin.js?v=202612020210";
+import { panelJurado } from "./jurado.js?v=202612020210";
+import { panelEquipo } from "./equipo.js?v=202612020210";
+import { panelProyeccion } from "./proyeccion.js?v=202612020210";
 
 const app = $("#app");
 const SESION = "isc-utp-sesion";
@@ -90,6 +90,15 @@ function portada() {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span>${w.replace(/^www\./, "")}</span></a>`).join("")}
       </nav>
+      <section class="pie-creditos" aria-labelledby="pie-creditos-titulo">
+        <h2 class="pie-creditos__titulo" id="pie-creditos-titulo">Diseño y desarrollo</h2>
+        <ul class="pie-creditos__lista">
+          ${[["José Eduardo Díaz Fernández", "https://www.linkedin.com/in/jose-eduardo-diaz-fernandez/"], ["Hellen Saraí Patiño", "https://www.linkedin.com/in/hellen-sarai/"]].map(([nombre, url]) => `<li>
+            <a class="pie-credito" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Perfil de LinkedIn de ${nombre} (se abre en una pestaña nueva)">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              <span>${nombre}</span></a></li>`).join("")}
+        </ul>
+      </section>
     </footer>
   </div>
   ${bandaDemo()}`;
