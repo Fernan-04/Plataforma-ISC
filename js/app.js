@@ -1,15 +1,15 @@
 // =========================================================
 // Panel ISC UTP 2027 · arranque y portada
 // =========================================================
-import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020255";
-import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020255";
-import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020255";
-import { panelAdmin } from "./admin.js?v=202612020255";
-import { panelJurado } from "./jurado.js?v=202612020255";
-import { panelEquipo } from "./equipo.js?v=202612020255";
-import { panelProyeccion } from "./proyeccion.js?v=202612020255";
-import { iniciarLema } from "./lema.js?v=202612020255";
-import { prepararSorteo } from "./sorteo.js?v=202612020255";
+import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020337";
+import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020337";
+import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020337";
+import { panelAdmin } from "./admin.js?v=202612020337";
+import { panelJurado } from "./jurado.js?v=202612020337";
+import { panelEquipo } from "./equipo.js?v=202612020337";
+import { panelProyeccion } from "./proyeccion.js?v=202612020337";
+import { iniciarLema } from "./lema.js?v=202612020337";
+import { prepararSorteo } from "./sorteo.js?v=202612020337";
 
 const app = $("#app");
 const SESION = "isc-utp-sesion";
@@ -94,7 +94,7 @@ function portada() {
             <span class="puerta__ir">Abrir panel ${I.flecha}</span>
           </button>
           <a class="puerta-enlace puerta-enlace--sorteo" href="https://fernan-04.github.io/Ruleta-EventoISC/" aria-label="Abrir el sorteo de becas">
-            <span class="puerta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></span>
+            <span class="puerta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="8.5"/><circle cx="12" cy="13.5" r="1.6"/><path d="M12 5v6.9M12 15.1V22M3.5 13.5h6.9M13.6 13.5h6.9M6 7.5l4.9 4.9M13.1 14.6L18 19.5M18 7.5l-4.9 4.9M10.9 14.6L6 19.5"/><path d="M10 1.5h4L12 4.5z" fill="currentColor"/></svg></span>
             <span class="puerta__nombre">Sorteo</span>
             <span class="puerta__txt">Sortea las becas entre los participantes del evento.</span>
             <span class="puerta__ir">Abrir la ruleta ${I.flecha}</span>
