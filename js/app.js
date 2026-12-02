@@ -1,13 +1,13 @@
 // =========================================================
 // Panel ISC UTP 2027 · arranque y portada
 // =========================================================
-import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020219";
-import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020219";
-import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020219";
-import { panelAdmin } from "./admin.js?v=202612020219";
-import { panelJurado } from "./jurado.js?v=202612020219";
-import { panelEquipo } from "./equipo.js?v=202612020219";
-import { panelProyeccion } from "./proyeccion.js?v=202612020219";
+import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020227";
+import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020227";
+import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020227";
+import { panelAdmin } from "./admin.js?v=202612020227";
+import { panelJurado } from "./jurado.js?v=202612020227";
+import { panelEquipo } from "./equipo.js?v=202612020227";
+import { panelProyeccion } from "./proyeccion.js?v=202612020227";
 
 const app = $("#app");
 const SESION = "isc-utp-sesion";
@@ -85,6 +85,12 @@ function portada() {
             <span class="puerta__txt">Resultados en vivo, equipos, jurados, presentaciones y Excel. También accesos limitados.</span>
             <span class="puerta__ir">Abrir panel ${I.flecha}</span>
           </button>
+          <a class="puerta-enlace puerta-enlace--sorteo" href="https://fernan-04.github.io/Ruleta-EventoISC/" target="_blank" rel="noopener noreferrer" aria-label="Abrir el sorteo de becas (se abre en una pestaña nueva)">
+            <span class="puerta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></span>
+            <span class="puerta__nombre">Sorteo</span>
+            <span class="puerta__txt">Sortea las becas entre los participantes del evento.</span>
+            <span class="puerta__ir">Abrir la ruleta ${I.flecha}</span>
+          </a>
         </div>
       </div>
     </main>
