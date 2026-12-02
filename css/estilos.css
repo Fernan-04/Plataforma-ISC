@@ -3587,3 +3587,30 @@ body .tabla td.adm-res__acc > * + *{ margin-left:var(--espacio-2); }
   .puerta-enlace .puerta__ir{ grid-column:3; grid-row:1 / 3; margin:0; padding:0; white-space:nowrap; }
 }
 @media (prefers-reduced-motion: reduce){ .puerta-enlace:hover{ transform:none; } }
+
+/* =========================================================
+   PORTADA · transición al abrir el Sorteo (la capa la crea js/sorteo.js)
+   ========================================================= */
+/* Mejora progresiva: Chrome y Edge funden las páginas del mismo sitio al navegar */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{ navigation:auto; }
+}
+.sorteo-transicion{
+  position:fixed; inset:0; z-index:300; display:grid; place-content:center; justify-items:center; gap:var(--espacio-5);
+  padding:max(var(--espacio-4), env(safe-area-inset-top, 0px)) max(var(--espacio-4), env(safe-area-inset-right, 0px))
+    max(var(--espacio-4), env(safe-area-inset-bottom, 0px)) max(var(--espacio-4), env(safe-area-inset-left, 0px));
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 0%, rgba(98,25,240,.35), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 0% 100%, rgba(170,12,243,.18), transparent 70%),
+    radial-gradient(circle at 50% 45%, rgba(98,25,240,.22), transparent 45%),
+    var(--color-noche);
+  color:var(--color-texto-claro); text-align:center; overflow:hidden;
+  animation:sorteo-entra 250ms ease-out both; }
+.sorteo-transicion__rueda{ width:clamp(96px, 28vw, 144px); aspect-ratio:1; filter:drop-shadow(0 0 24px rgba(170,12,243,.45)); }
+.sorteo-transicion__rueda svg{ width:100%; height:100%; display:block; }
+.sorteo-transicion__giro{ transform-origin:60px 60px; animation:sorteo-gira 900ms cubic-bezier(.2,.7,.3,1) both; }
+.sorteo-transicion__texto{ margin:0; min-height:1.4em; font-family:var(--fuente-titulos); font-weight:600; letter-spacing:-.01em;
+  font-size:clamp(1.125rem, 1rem + .8vw, 1.5rem); color:var(--color-texto-claro); max-width:100%; }
+@keyframes sorteo-entra{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes sorteo-gira{ from{ transform:rotate(0deg); } to{ transform:rotate(720deg); } }
+@media (prefers-reduced-motion: reduce){ .sorteo-transicion, .sorteo-transicion__giro{ animation:none; } }
