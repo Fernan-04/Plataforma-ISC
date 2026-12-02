@@ -3459,3 +3459,18 @@ body .tabla-pts div{ padding:var(--espacio-3) var(--espacio-4); }
 body .tabla td.adm-res__acc{ display:table-cell; white-space:nowrap; }
 body .tabla td.adm-res__acc > *{ display:inline-flex; vertical-align:middle; }
 body .tabla td.adm-res__acc > * + *{ margin-left:var(--espacio-2); }
+
+/* =========================================================
+   PORTADA · nombre del evento en texto (en lugar del recuadro con el logo)
+   El logo se sigue usando en el resto del panel (img/logo-isc-icono.png).
+   ========================================================= */
+.escena__evento{
+  margin:0 auto var(--espacio-5);
+  max-width:min(100%, 22ch);
+  font-family:var(--fuente-titulos); font-weight:600;
+  font-size:clamp(1.375rem, 1.05rem + 1.6vw, 2.25rem);
+  line-height:1.15; letter-spacing:-.015em;
+  color:var(--color-texto-claro);      /* blanco: 15,9:1 sobre azul noche */
+  text-align:center; text-wrap:balance; hyphens:none; overflow-wrap:normal;
+}
+@media (max-width:480px){ .escena__evento{ margin-bottom:var(--espacio-4); } }
