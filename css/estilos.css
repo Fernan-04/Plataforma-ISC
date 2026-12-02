@@ -15,6 +15,9 @@
   src:url("../fuentes/poppins-500.woff2") format("woff2"); }
 @font-face{ font-family:"Poppins"; font-style:normal; font-weight:600; font-display:swap;
   src:url("../fuentes/poppins-600.woff2") format("woff2"); }
+/* Solo para el nombre del evento en la portada (imita el logo) */
+@font-face{ font-family:"Barlow Condensed"; font-style:italic; font-weight:800; font-display:swap;
+  src:url("../fuentes/barlow-condensed-800-italic.woff2") format("woff2"); }
 
 /* ---------- Variables del diseño ---------- */
 :root{
@@ -3461,16 +3464,32 @@ body .tabla td.adm-res__acc > *{ display:inline-flex; vertical-align:middle; }
 body .tabla td.adm-res__acc > * + *{ margin-left:var(--espacio-2); }
 
 /* =========================================================
-   PORTADA · nombre del evento en texto (en lugar del recuadro con el logo)
-   El logo se sigue usando en el resto del panel (img/logo-isc-icono.png).
+   PORTADA · nombre del evento con el estilo del logo
+   Texto real en dos líneas, cursiva condensada gruesa, barra diagonal con el degradado
+   de la marca y un resplandor violeta muy suave. El logo sigue en el resto del panel.
    ========================================================= */
+:root{ --fuente-marca:"Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif; }
 .escena__evento{
-  margin:0 auto var(--espacio-5);
-  max-width:min(100%, 22ch);
-  font-family:var(--fuente-titulos); font-weight:600;
-  font-size:clamp(1.375rem, 1.05rem + 1.6vw, 2.25rem);
-  line-height:1.15; letter-spacing:-.015em;
-  color:var(--color-texto-claro);      /* blanco: 15,9:1 sobre azul noche */
-  text-align:center; text-wrap:balance; hyphens:none; overflow-wrap:normal;
+  position:relative; display:inline-block; margin:0 auto var(--espacio-5);
+  font-family:var(--fuente-marca); font-style:italic; font-weight:800; text-transform:uppercase;
+  font-size:clamp(2.75rem, 1.6rem + 5.2vw, 6rem);
+  line-height:.92; letter-spacing:-.005em; color:#ffffff; text-align:center;
+  text-shadow:0 0 .6em rgba(170,12,243,.35), 0 0 .15em rgba(98,25,240,.25);
+  overflow-wrap:normal; hyphens:none; white-space:nowrap;
 }
+.escena__evento-l1, .escena__evento-l2{ display:block; }
+/* Barra diagonal del logo, a la derecha de «STARTUP» (hecha con CSS) */
+.escena__evento-l1{ position:relative; }
+.escena__evento-l1::after{
+  content:""; position:absolute; left:100%; top:.06em; margin-left:.02em;
+  width:.07em; height:1.72em; border-radius:.04em;
+  background:linear-gradient(180deg, #AA0CF3 0%, #6219F0 100%);
+  transform:skewX(-16deg); transform-origin:bottom left; box-shadow:0 0 .3em rgba(170,12,243,.45);
+}
+/* Resplandor detrás del bloque, muy suave */
+.escena__evento::before{
+  content:""; position:absolute; inset:-35% -18%; z-index:-1; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(98,25,240,.22), transparent 75%);
+}
+.escena > div{ isolation:isolate; }
 @media (max-width:480px){ .escena__evento{ margin-bottom:var(--espacio-4); } }
