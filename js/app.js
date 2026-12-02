@@ -1,13 +1,13 @@
 // =========================================================
 // Panel ISC UTP 2027 · arranque y portada
 // =========================================================
-import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020156";
-import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020156";
-import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020156";
-import { panelAdmin } from "./admin.js?v=202612020156";
-import { panelJurado } from "./jurado.js?v=202612020156";
-import { panelEquipo } from "./equipo.js?v=202612020156";
-import { panelProyeccion } from "./proyeccion.js?v=202612020156";
+import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020202";
+import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020202";
+import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020202";
+import { panelAdmin } from "./admin.js?v=202612020202";
+import { panelJurado } from "./jurado.js?v=202612020202";
+import { panelEquipo } from "./equipo.js?v=202612020202";
+import { panelProyeccion } from "./proyeccion.js?v=202612020202";
 
 const app = $("#app");
 const SESION = "isc-utp-sesion";
@@ -43,7 +43,7 @@ function portada() {
     </header>
     <main class="escena">
       <div>
-        <p class="escena__evento">Impact Startup Competition</p>
+        <p class="escena__evento"><span class="escena__evento-l1">Impact Startup</span> <span class="escena__evento-l2">Competition</span></p>
         <p class="escena__pre">PROGRAMA LOCAL UTP · 2027</p>
         <h1 class="escena__titulo">Panel ISC UTP</h1>
         <p class="escena__desafio">«${esc(COMPETENCIA.desafio)}»</p>
