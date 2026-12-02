@@ -6,11 +6,11 @@
 // Presentaciones: archivos de cada equipo, orden de exposición (manual o
 // sorteo) y «Proyectar».
 // =========================================================
-import { api } from "./api.js?v=202612020058";
-import { $, $$, esc, I, aviso, modal, confirmar } from "./ui.js?v=202612020058";
-import { ETAPAS, CRITERIOS, TOTAL, etapa as etapaDe, eje as ejeDe } from "./rubrica.js?v=202612020058";
-import { calcularEtapa, empateCritico, unDecimal } from "./calculo.js?v=202612020058";
-import { abrirSala } from "./proyeccion.js?v=202612020058";
+import { api } from "./api.js?v=202612020108";
+import { $, $$, esc, I, aviso, modal, confirmar } from "./ui.js?v=202612020108";
+import { ETAPAS, CRITERIOS, TOTAL, etapa as etapaDe, eje as ejeDe } from "./rubrica.js?v=202612020108";
+import { calcularEtapa, empateCritico, unDecimal } from "./calculo.js?v=202612020108";
+import { abrirSala } from "./proyeccion.js?v=202612020108";
 
 const enEtapa = (e, et) => et === "semifinal" || e.etapa_alcanzada === "final";
 const corto = (n) => String(n || "").split(/\s+/).slice(0, 2).join(" ");
@@ -206,7 +206,7 @@ export function pestanaResultados(cuerpo, s, estado) {
   function reporte(etId, f) {
     const info = etapaDe(etId);
     const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reporte · ${esc(f.equipo.nombre_proyecto)}</title>
-      <style>body{font:14px/1.5 system-ui,sans-serif;color:#111;max-width:760px;margin:24px auto;padding:0 16px}h1{margin:0}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left}th{background:#f2f0ff}.nota{font-size:40px;font-weight:800;color:#5B45E0}.c{border:1px solid #ddd;border-radius:8px;padding:10px 12px;margin:10px 0}small{color:#666}@media print{button{display:none}}</style></head><body>
+      <style>body{font:14px/1.5 system-ui,sans-serif;color:#111;max-width:760px;margin:24px auto;padding:0 16px}h1{margin:0}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left}th{background:#f4f4f7}.nota{font-size:40px;font-weight:800;color:#6219F0}.c{border:1px solid #ddd;border-radius:8px;padding:10px 12px;margin:10px 0}small{color:#666}@media print{button{display:none}}</style></head><body>
       <button onclick="print()" style="float:right;padding:8px 14px">Imprimir / Guardar PDF</button>
       <small>ISC UTP 2027 · Programa Local UTP · ${esc(info.nombre)}</small>
       <h1>${esc(f.equipo.nombre_proyecto)}</h1>
