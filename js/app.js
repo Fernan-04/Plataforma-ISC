@@ -1,13 +1,13 @@
 // =========================================================
 // Panel ISC UTP 2027 · arranque y portada
 // =========================================================
-import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020210";
-import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020210";
-import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020210";
-import { panelAdmin } from "./admin.js?v=202612020210";
-import { panelJurado } from "./jurado.js?v=202612020210";
-import { panelEquipo } from "./equipo.js?v=202612020210";
-import { panelProyeccion } from "./proyeccion.js?v=202612020210";
+import { api, ES_DEMO, DEMO_CODIGOS } from "./api.js?v=202612020219";
+import { $, esc, I, IMG, modal, fondoAnimado } from "./ui.js?v=202612020219";
+import { COMPETENCIA, ETAPAS, EJES, CRITERIOS, NIVELES, TOTAL, textoTiempos } from "./rubrica.js?v=202612020219";
+import { panelAdmin } from "./admin.js?v=202612020219";
+import { panelJurado } from "./jurado.js?v=202612020219";
+import { panelEquipo } from "./equipo.js?v=202612020219";
+import { panelProyeccion } from "./proyeccion.js?v=202612020219";
 
 const app = $("#app");
 const SESION = "isc-utp-sesion";
@@ -46,8 +46,15 @@ function portada() {
         <p class="escena__evento"><span class="escena__evento-l1">Impact Startup</span> <span class="escena__evento-l2">Competition</span></p>
         <p class="escena__pre">PROGRAMA LOCAL UTP · 2027</p>
         <h1 class="escena__titulo">Panel ISC UTP</h1>
-        <p class="escena__desafio">«${esc(COMPETENCIA.desafio)}»</p>
-        <p class="escena__sub">Calificación del jurado, presentaciones de los equipos y proyección del pitch de la Semifinal y la Final Local en un solo lugar.</p>
+        <div class="lema" role="group" aria-label="Mensajes de ISC UTP">
+          ${[1, 2, 3].map((n) => `<input class="lema__radio sr" type="radio" name="lema" id="lema-${n}" aria-label="Mostrar el mensaje ${n} de 3">`).join("")}
+          <div class="lema__msgs" aria-live="off">
+            <p class="lema__msg lema__msg--1">«${esc(COMPETENCIA.desafio)}»</p>
+            <p class="lema__msg lema__msg--2">Calificación del jurado, presentaciones de los equipos y proyección del pitch de la Semifinal y la Final Local en un solo lugar.</p>
+            <p class="lema__msg lema__msg--3">${EJES.length} ejes: ${EJES.map((e) => esc(e.nombre.split(" ")[0])).join(" · ")}</p>
+          </div>
+          <div class="lema__puntos" aria-hidden="true">${[1, 2, 3].map((n) => `<label class="lema__punto lema__punto--${n}" for="lema-${n}"></label>`).join("")}</div>
+        </div>
         <div class="pildoras">
           <span class="pildora pildora--lila">${I.vivo}${esc(semi.corto)} · ${esc(semi.dia)} · Zoom</span>
           <span class="pildora pildora--oro">${I.copa}${esc(final.corto)} · ${esc(final.dia)} · Presencial</span>
