@@ -3359,3 +3359,103 @@ body .eq-plazo--cerrado{ background:linear-gradient(var(--aviso-fondo), var(--av
 body .eq-plazo:hover{ transform:none; }
 /* En 1920 px o más, fichas un poco más anchas: se queda en 4 columnas */
 @media (min-width:1920px){ body .jurados{ grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); } }
+
+
+/* =========================================================
+   ESPACIADO · más aire en todas las vistas
+   Escala única: 4 · 8 · 12 · 16 · 24 · 32 · 48 px.
+   En móvil los valores bajan un paso, sin volver a juntar los elementos.
+   ========================================================= */
+:root{
+  --espacio-1:4px;  --espacio-2:8px;  --espacio-3:12px; --espacio-4:16px;
+  --espacio-5:24px; --espacio-6:32px; --espacio-7:48px;
+  /* Espacios por uso (escritorio) */
+  --aire-seccion:var(--espacio-5);   /* entre bloques de una pantalla */
+  --aire-rejilla:var(--espacio-5);   /* entre fichas de la cuadrícula */
+  --aire-ficha:var(--espacio-5);     /* padding dentro de cada ficha */
+  --aire-interno:var(--espacio-4);   /* entre secciones dentro de una ficha */
+  --aire-lista:var(--espacio-2);     /* entre nombres de integrantes */
+  --aire-botones:10px;               /* entre botones de una ficha */
+}
+@media (min-width:768px) and (max-width:1023px){
+  :root{ --aire-rejilla:20px; --aire-ficha:20px; }
+}
+@media (max-width:767px){
+  :root{ --aire-seccion:20px; --aire-rejilla:var(--espacio-4); --aire-ficha:var(--espacio-4); --aire-interno:var(--espacio-3); --aire-botones:var(--espacio-2); }
+}
+
+/* «Nuevo equipo» y demás botones con degradado: el degradado cubre también el borde
+   (antes se repetía en el borde transparente y parecía cortado a la derecha) */
+body :is(.btn--primario, .btn--naranja), .velo :is(.btn--primario, .btn--naranja), .sala-isc__ctrl .btn--naranja{ background-origin:border-box !important; }
+
+/* Bloques de cada pantalla: al menos 24 px entre barra de acciones, avisos y cuadrícula */
+body .contenedor{ gap:var(--aire-seccion); }
+body .adm [data-cuerpo]{ display:grid; gap:var(--aire-seccion); min-width:0; }
+body .adm [data-cuerpo] > *{ margin-top:0; margin-bottom:0; min-width:0; }
+body .adm [data-cuerpo] > [hidden]{ display:none; }
+body .herramientas{ margin-bottom:0; gap:var(--espacio-3); row-gap:var(--espacio-3); }
+body .herramientas .der{ gap:var(--espacio-3); }
+body .jur-isc__main{ gap:var(--aire-seccion); }
+body .seccion-titulo{ margin:0; }
+body .pestanas{ margin-bottom:0; }
+body .kpis{ gap:var(--aire-rejilla); }
+
+/* Cuadrículas de fichas */
+body .jurados{ gap:var(--aire-rejilla); }
+body .jur-eqs{ gap:var(--espacio-3); }
+body .eq-cols{ gap:var(--aire-rejilla); }
+body .jur-isc{ gap:var(--aire-rejilla); }
+
+/* Dentro de cada ficha: padding cómodo, 12-16 px entre secciones e interlineado 1.5-1.6 */
+body :is(.jurado, .kpi, .adm-caja, .jur-colegas, .eq-res, .rub){ padding:var(--aire-ficha); line-height:1.55; }
+body :is(.jurado, .adm-caja, .jur-colegas, .eq-res, .rub){ gap:var(--aire-interno); }
+body .jur-eq{ padding:var(--espacio-4) var(--aire-ficha); gap:var(--aire-interno); line-height:1.5; }
+body .criterio{ padding:var(--aire-ficha); line-height:1.55; }
+body .jur-hero, body .jur-cal-cab{ padding:clamp(var(--espacio-5), 4vw, var(--espacio-6)); }
+body .jurado__cab{ gap:var(--espacio-3); }
+body .jurado h4{ line-height:1.3; margin:0 0 var(--espacio-1); }
+body .jurado p{ line-height:1.55; }
+body .jurado > .ayuda{ margin:0; }
+
+/* Chips: 8 px entre ellos y padding interno de 6 × 12 px */
+body :is(.jurado__chips, .jur-hero__chips, .pildoras){ gap:var(--espacio-2); }
+body .chip{ padding:6px var(--espacio-3); line-height:1.35; }
+
+/* Nombres de integrantes: 6-8 px entre ellos; «Externo a UTP» va debajo del nombre, en su propia línea */
+body .adm-eq__ints{ gap:var(--aire-lista); line-height:1.5; }
+body .adm-eq__ints li{ display:block; }
+body .adm-eq__ints li small, body .eq-ints li small{ display:block; margin-top:2px; line-height:1.4; }
+/* El integrante con subtítulo lleva 12 px de aire arriba y abajo respecto a los demás */
+body .adm-eq__ints li:has(> small){ padding-block:var(--espacio-3); }
+body .adm-eq__ints li:has(> small):first-child{ padding-top:0; }
+body .adm-eq__ints li:has(> small):last-child{ padding-bottom:0; }
+body .eq-ints{ gap:var(--espacio-2); }
+body .eq-ints li{ padding:var(--espacio-3) var(--espacio-4); line-height:1.5; }
+
+/* Código y botones de la ficha: 8-10 px entre botones y espacio extra arriba */
+body .jurado__codigo{ padding:var(--espacio-3) var(--espacio-4); }
+body .jurado__acc{ gap:var(--aire-botones); margin-top:var(--espacio-1); }
+
+/* Tablas: celdas de 12-16 px y filas bien separadas */
+body .tabla th{ padding:var(--espacio-3) var(--espacio-4); }
+body .tabla td{ padding:14px var(--espacio-4); line-height:1.5; }
+
+/* Otras zonas internas */
+body .pres-slots{ gap:var(--espacio-3); }
+body .eq-cols .pres-slot{ padding:var(--espacio-4); }
+body .adm-orden{ gap:var(--espacio-3); }
+body .adm-orden li{ padding:var(--espacio-3) var(--espacio-4); }
+body .eq-com{ padding:var(--espacio-4); line-height:1.55; }
+body .colega-mini{ padding:var(--espacio-3) var(--espacio-1); }
+body .adm-int{ padding:var(--espacio-4); gap:var(--espacio-3); }
+body .form{ gap:var(--espacio-4); }
+body .rub-c{ padding:var(--espacio-4); gap:var(--espacio-3); }
+body .nota, body .cerrado{ padding:var(--espacio-4); line-height:1.55; }
+body .eq-plazo{ padding:var(--espacio-4) var(--aire-ficha); }
+body .tabla-pts div{ padding:var(--espacio-3) var(--espacio-4); }
+.modal{ line-height:1.55; }
+.modal .form{ gap:var(--espacio-4); }
+/* Celda de acciones de Resultados: vuelve a ser celda de tabla (toma el fondo y la línea de su fila) */
+body .tabla td.adm-res__acc{ display:table-cell; white-space:nowrap; }
+body .tabla td.adm-res__acc > *{ display:inline-flex; vertical-align:middle; }
+body .tabla td.adm-res__acc > * + *{ margin-left:var(--espacio-2); }
