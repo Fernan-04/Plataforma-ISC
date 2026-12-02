@@ -3200,3 +3200,162 @@ body .volver:hover{ color:var(--txt-titulo); }
 .demo-banda{ background:#FFFAEB; color:#7A2E0E; border-color:#F5C77E; }
 /* Sombras un poco más marcadas sobre fondo oscuro */
 body :is(.tarjeta, .kpi, .jur-eq, .criterio, .jurado, .tabla-envoltura){ box-shadow:0 6px 20px rgba(0,0,0,.22); }
+
+
+/* =========================================================
+   FICHAS CON DEGRADADO SUTIL
+   Un solo lugar para ajustar el degradado de todas las fichas.
+   Contraste comprobado: todos los textos siguen por encima de 4,5:1.
+   ========================================================= */
+:root{
+  --ficha-degradado:linear-gradient(135deg, rgba(98,25,240,.14) 0%, rgba(45,1,112,.04) 100%);
+  --ficha-degradado-hover:linear-gradient(135deg, rgba(98,25,240,.22) 0%, rgba(45,1,112,.08) 100%);
+  --ficha-borde:rgba(201,168,255,.18);
+  --ficha-borde-hover:rgba(201,168,255,.38);
+}
+/* Base de la ficha (posición con especificidad cero para no pisar las barras fijas) */
+:where(body .tarjeta, body .kpi, body .jurado, body .jur-eq, body .criterio){ position:relative; isolation:isolate; }
+body :is(.tarjeta, .kpi, .jurado, .jur-eq, .criterio),
+body:has(.adm-hola):not(:has(main.adm)) :is(.tarjeta, .jur-eq){
+  background:var(--ficha-degradado), var(--sup);
+  border-color:var(--ficha-borde);
+  transition:transform var(--t-media), border-color var(--t-media), box-shadow var(--t-media);
+}
+/* El degradado se intensifica con una capa que aparece suave (los degradados no se animan solos) */
+body :is(.tarjeta, .kpi, .jurado, .jur-eq, .criterio)::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1;
+  background:var(--ficha-degradado-hover); opacity:0; transition:opacity var(--t-media); }
+body :is(.tarjeta, .kpi, .jurado, .jur-eq, .criterio):hover{ transform:translateY(-2px); border-color:var(--ficha-borde-hover); box-shadow:0 10px 28px rgba(0,0,0,.3); }
+body :is(.tarjeta, .kpi, .jurado, .jur-eq, .criterio):hover::after{ opacity:1; }
+body:has(.adm-hola):not(:has(main.adm)) .jur-eq:hover{ border-color:var(--ficha-borde-hover); }
+/* Se mantienen los acentos de color de algunas fichas */
+body :is(.jur-hero, .jur-cal-cab){ border-top-color:var(--acento); }
+body .eq-res{ border-top-color:var(--color-acento-brillante); }
+body .adm-peligro{ border-top-color:var(--error); }
+body .jur-eq--listo{ border-left-color:var(--exito); }
+body .criterio--listo{ border-color:var(--exito-linea); }
+body .kpi--alerta{ background:linear-gradient(var(--aviso-fondo), var(--aviso-fondo)), var(--sup); border-color:var(--aviso-linea); }
+/* Las fichas que contienen formularios largos no se elevan (se movería todo al escribir) */
+body :is(.criterio, .jur-hero, .jur-cal-cab, .adm-caja):hover{ transform:none; }
+@media (prefers-reduced-motion: reduce){
+  body :is(.tarjeta, .kpi, .jurado, .jur-eq, .criterio):hover{ transform:none; }
+}
+
+/* =========================================================
+   RESPONSIVE COMPLETO
+   Puntos de quiebre: 360-480 móvil · 768 tablet · 1024 laptop · 1440 y 1920 pantallas grandes.
+   ========================================================= */
+/* Áreas seguras del iPhone (notch) también en horizontal */
+body .barra{ padding-left:max(clamp(var(--esp-3), 3vw, var(--esp-5)), env(safe-area-inset-left, 0px));
+  padding-right:max(clamp(var(--esp-3), 3vw, var(--esp-5)), env(safe-area-inset-right, 0px)); }
+body .contenedor{ padding-left:max(clamp(var(--esp-3), 3vw, var(--esp-5)), env(safe-area-inset-left, 0px));
+  padding-right:max(clamp(var(--esp-3), 3vw, var(--esp-5)), env(safe-area-inset-right, 0px));
+  padding-bottom:calc(var(--esp-6) * 2 + env(safe-area-inset-bottom, 0px)); }
+.portada__barra{ padding-left:max(clamp(var(--esp-3), 4vw, var(--esp-5)), env(safe-area-inset-left, 0px));
+  padding-right:max(clamp(var(--esp-3), 4vw, var(--esp-5)), env(safe-area-inset-right, 0px)); }
+.demo-banda{ left:max(12px, env(safe-area-inset-left, 0px)); }
+
+/* Ancho del contenido según la pantalla */
+body .contenedor{ width:min(1180px, 100%); }
+@media (min-width:1440px){ body .contenedor{ width:min(1400px, 100%); } }
+@media (min-width:1920px){ body .contenedor{ width:min(1640px, 100%); } }
+
+/* Textos largos (correos, nombres, códigos): se parten dentro de la ficha */
+body :is(.tarjeta, .kpi, .jurado, .jur-eq, .criterio, .modal, .adm-int, .eq-com, .rub-c, .adm-orden li, .colega-mini, .pres-slot){ overflow-wrap:anywhere; min-width:0; }
+body :is(.jurado__cab, .jurado__cab > div, .jur-eq__txt, .pres-slot__txt, .adm-orden__txt, .colega-mini__txt, .jur-hero__txt){ min-width:0; }
+body .jurado__codigo{ min-width:0; }
+body .jurado__codigo code{ min-width:0; overflow-wrap:anywhere; }
+body .tabla td{ overflow-wrap:normal; }
+
+/* Fichas de equipos y jurados: 1 columna en móvil, 2 en tablet, 3 en laptop, 4 en pantallas grandes */
+body .jurados{ grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+
+/* Botones de cada ficha: varias filas si hace falta, nunca se salen */
+body .jurado__acc{ display:flex; flex-wrap:wrap; gap:var(--esp-2); }
+body .jurado__acc .btn{ flex:1 1 auto; }
+body .jurado__acc .btn--icono{ flex:0 0 var(--tactil); }
+body .jurado__chips .chip, body a.chip{ max-width:100%; }
+body a.chip{ min-height:var(--tactil); padding-inline:var(--esp-3); text-decoration:none; }
+body a.chip:hover{ border-color:var(--acento); color:var(--txt-titulo); }
+
+/* Pestañas: se deslizan de lado; la activa queda a la vista (ver admin.js) */
+body .pestanas{ scroll-padding-inline:var(--esp-4); }
+
+/* Cabecera: en móvil solo íconos y el subtítulo se recorta si no cabe */
+body .barra .isc-marca{ min-width:0; flex:1 1 auto; }
+body .barra .isc-marca > span{ min-width:0; }
+body .barra .isc-marca small{ display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+body .barra .der{ flex:none; }
+
+/* Ventanas: ancho adaptable, desplazamiento interno si la pantalla es baja,
+   y los campos quedan a la vista cuando aparece el teclado */
+.velo{ padding:max(var(--esp-3), env(safe-area-inset-top, 0px)) max(var(--esp-3), env(safe-area-inset-right, 0px))
+  max(var(--esp-3), env(safe-area-inset-bottom, 0px)) max(var(--esp-3), env(safe-area-inset-left, 0px)); }
+.modal, .modal--ancho, .modal.adm-modal-eq{ max-width:100%; max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px);
+  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+.modal :is(input, textarea, select){ scroll-margin-block:96px; }
+@media (max-width:480px){
+  .modal{ padding:var(--esp-4) var(--esp-3); border-radius:var(--radio-lg); }
+  body .adm-2col, body .adm-3col{ grid-template-columns:minmax(0, 1fr); }
+}
+@media (max-height:560px){ .velo{ place-items:start center; } }
+
+/* Celular en horizontal (pantalla baja): la barra no queda fija para dejar sitio al contenido */
+@media (max-height:500px) and (orientation:landscape){
+  body .barra{ position:static; }
+  body .enviar{ padding:var(--esp-2) var(--esp-3); }
+  body .enviar__total{ font-size:1.5rem; }
+  body .jur-hero, body .jur-cal-cab{ padding:var(--esp-3); }
+  body .jur-anillo b{ width:64px; height:64px; }
+}
+
+/* Tablet */
+@media (min-width:768px) and (max-width:1023px){
+  body .kpis{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+/* Pantallas grandes: todo un poco más amplio */
+@media (min-width:1920px){
+  :root{ --texto-base:1.1875rem; }
+  body .kpi b{ font-size:2.375rem; }
+  body .jur-hero h1, body .jur-cal-cab h1{ font-size:3rem; }
+}
+
+/* =========================================================
+   PROYECCIÓN · que escale en proyectores (16:9 y 4:3) sin cortarse
+   ========================================================= */
+.sala-isc{ padding-top:env(safe-area-inset-top, 0px); padding-left:env(safe-area-inset-left, 0px); padding-right:env(safe-area-inset-right, 0px); }
+.sala-isc__top{ flex-wrap:wrap; row-gap:var(--esp-1); min-width:0; }
+.sala-isc__turno{ min-width:0; }
+.sala-isc__reloj{ flex:none; }
+.sala-isc__portada{ width:100%; max-width:min(1400px, 94vw); }
+.sala-isc__portada h1{ overflow-wrap:anywhere; font-size:clamp(2.25rem, min(7vw, 11vh), 7.5rem); }
+.sala-isc__gente{ overflow-wrap:anywhere; }
+.sala-isc__ctrl{ max-width:calc(100vw - 24px); bottom:calc(16px + env(safe-area-inset-bottom, 0px)); }
+/* 4:3 o pantallas bajas: el título y los textos se ajustan a la altura */
+@media (max-aspect-ratio:4/3){ .sala-isc__portada h1{ font-size:clamp(2.25rem, 8vw, 6rem); } }
+@media (max-height:500px){
+  .sala-isc__top{ padding-block:var(--esp-1); }
+  .sala-isc__reloj{ font-size:2rem; }
+  .sala-isc__portada{ padding:var(--esp-3); }
+  .sala-isc__portada h1{ font-size:clamp(1.75rem, 9vh, 3rem); margin:var(--esp-2) 0; }
+  .sala-isc__ayuda{ margin-top:var(--esp-2); }
+}
+/* Proyector grande (1920 o más) */
+@media (min-width:1920px){
+  .sala-isc__top{ padding:var(--esp-3) var(--esp-5); }
+  .sala-isc__turno small{ font-size:1rem; }
+  .sala-isc__turno b{ font-size:2.5rem; }
+  .sala-isc__fase{ font-size:1.5rem; }
+  .sala-isc__reloj{ font-size:6.5rem; }
+  .sala-isc__pre{ font-size:1.75rem; }
+  .sala-isc__eje{ font-size:2.25rem; }
+  .sala-isc__gente{ font-size:2rem; }
+  .sala-isc__ayuda{ font-size:1.5rem; }
+  .sala-isc__ctrl .btn{ font-size:1.0625rem; min-height:52px; }
+}
+/* Aviso del plazo (Equipo): conserva su color de estado */
+body .eq-plazo{ background:linear-gradient(var(--exito-fondo), var(--exito-fondo)), var(--sup); border-color:var(--exito-linea); border-left-color:var(--exito); }
+body .eq-plazo--cerrado{ background:linear-gradient(var(--aviso-fondo), var(--aviso-fondo)), var(--sup); border-color:var(--aviso-linea); border-left-color:var(--aviso); }
+body .eq-plazo:hover{ transform:none; }
+/* En 1920 px o más, fichas un poco más anchas: se queda en 4 columnas */
+@media (min-width:1920px){ body .jurados{ grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); } }

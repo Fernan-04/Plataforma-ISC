@@ -4,10 +4,10 @@
 // Todo lo que se guarda pasa por la base, que vuelve a revisar
 // el código del admin y las reglas (2 a 5 integrantes, etc.).
 // =========================================================
-import { api, ES_DEMO, demoDatos } from "./api.js?v=202612020118";
-import { $, esc, I, avatar, aviso, modal, confirmar, fondoAnimado } from "./ui.js?v=202612020118";
-import { ETAPAS, EJES, TIPOS_INTEGRANTE, EQUIPO_REGLAS, validarIntegrantes, textoTiempos, eje as ejeDe } from "./rubrica.js?v=202612020118";
-import { pestanaResultados, pestanaPresentaciones } from "./admin-etapas.js?v=202612020118";
+import { api, ES_DEMO, demoDatos } from "./api.js?v=202612020135";
+import { $, esc, I, avatar, aviso, modal, confirmar, fondoAnimado } from "./ui.js?v=202612020135";
+import { ETAPAS, EJES, TIPOS_INTEGRANTE, EQUIPO_REGLAS, validarIntegrantes, textoTiempos, eje as ejeDe } from "./rubrica.js?v=202612020135";
+import { pestanaResultados, pestanaPresentaciones } from "./admin-etapas.js?v=202612020135";
 
 const PESTANAS = [
   { id: "equipos", nombre: "Equipos", icono: "personas" },
@@ -108,6 +108,9 @@ export function panelAdmin(app, s, h) {
       try { sessionStorage.setItem(CLAVE_PEST, pest); } catch { /* sin almacenamiento */ }
       pintar();
     }));
+    // Solo visual: en pantallas pequeñas desliza la barra para que la pestaña activa quede a la vista
+    const act = nav.querySelector('[aria-selected="true"]');
+    if (act && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, act.offsetLeft - nav.offsetLeft - (nav.clientWidth - act.offsetWidth) / 2);
   }
 
   const estado = {};
